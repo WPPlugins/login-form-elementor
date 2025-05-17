@@ -3,7 +3,7 @@
 Plugin Name: Login Form for Elementor
 Plugin URI: https://wptechmaster.com
 Description: This plugin adds a Elemento widget to display a custom login form.
-Version: 1.1
+Version: 1.2
 Author: Khawaja Awais - WpTechmaster
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
@@ -115,6 +115,19 @@ if (defined('ELEMENTOR_VERSION')) {
                         'placeholder' => __('Enter your password', 'login-form-elementor'),
                     ]
                 );
+                
+                $this->add_control(
+                    'hide_labels',
+                    [
+                        'label' => __('Hide Labels', 'login-form-elementor'),
+                        'type' => \Elementor\Controls_Manager::SWITCHER,
+                        'label_on' => __('Yes', 'login-form-elementor'),
+                        'label_off' => __('No', 'login-form-elementor'),
+                        'default' => 'no',
+                        'description' => __('Toggle to hide the labels for username and password fields.', 'login-form-elementor'),
+                    ]
+                );
+                
                 $this->add_control(
                     'button_text',
                     [
@@ -134,24 +147,45 @@ if (defined('ELEMENTOR_VERSION')) {
                         'default' => 'yes',
                     ]
                 );
+                    // Add color picker for button background color
+                $this->add_control(
+                    'button_bg_color',
+                    [
+                        'label' => __('Button Background Color', 'login-form-elementor'),
+                        'type' => \Elementor\Controls_Manager::COLOR,
+                        'default' => '#0073aa', // Default color
+                    ]
+                );
 
+                // Add color picker for button text color
+                $this->add_control(
+                    'button_text_color',
+                    [
+                        'label' => __('Button Text Color', 'login-form-elementor'),
+                        'type' => \Elementor\Controls_Manager::COLOR,
+                        'default' => '#ffffff', // Default text color
+                    ]
+                );
                 $this->end_controls_section();
             }
             // Render the widget output
             protected function render()
             {
                 $settings = $this->get_settings_for_display();
-
+                $button_bg_color = !empty($settings['button_bg_color']) ? $settings['button_bg_color'] : '#0073aa';
+                $button_text_color = !empty($settings['button_text_color']) ? $settings['button_text_color'] : '#ffffff';
                 $shortcode_atts = array(
                     'remember_me' => $settings['remember_me'],
-                    'username_label' => !empty($settings['username_label']) ? $settings['username_label'] : __('Username or Email', 'login-form-elementor'),
-                    'password_label' => !empty($settings['password_label']) ? $settings['password_label'] : __('Password', 'login-form-elementor'),
-                    'username_placeholder' => !empty($settings['username_placeholder']) ? $settings['username_placeholder'] : __('Enter your username or email', 'login-form-elementor'),
+                    'username_label' => !empty($settings['username_label']) && $settings['hide_labels'] !== 'yes' ? $settings['username_label'] : '',
+                    'password_label' => !empty($settings['password_label']) && $settings['hide_labels'] !== 'yes' ? $settings['password_label'] : '',
+                    'username_placeholder' => !empty($settings['username_placeholder']) ? $settings['username_placeholder'] : __('Enter your username', 'login-form-elementor'),
                     'password_placeholder' => !empty($settings['password_placeholder']) ? $settings['password_placeholder'] : __('Enter your password', 'login-form-elementor'),
                     'button_text' => !empty($settings['button_text']) ? $settings['button_text'] : __('Login', 'login-form-elementor'),
                     'title' => !empty($settings['title']) ? $settings['title'] : '',
+                    'button_bg_color' => $button_bg_color,
+                    'button_text_color' => $button_text_color,
                 );
-
+              
                 $shortcode_attributes = '';
                 foreach ($shortcode_atts as $key => $value) {
                     $shortcode_attributes .= ' ' . $key . '="' . esc_attr($value) . '"';
@@ -194,9 +228,11 @@ function wptech_elementor_login_form_shortcode_function($atts)
             'label_remember' => __('Remember Me', 'login-form-elementor'),
             'button_text' => __('Log In', 'login-form-elementor'),
             'remember_me' => 'yes',
-            'username_placeholder' => __('Enter your username or email', 'login-form-elementor'),
+            'username_placeholder' => __('Enter your username', 'login-form-elementor'),
             'password_placeholder' => __('Enter your password', 'login-form-elementor'),
             'title' => '',
+            'button_bg_color' => '#0073aa', // Default background color
+            'button_text_color' => '#ffffff', // Default text color
         ),
         $atts
     );
@@ -223,21 +259,25 @@ function wptech_elementor_login_form_shortcode_function($atts)
     }
     $form .= '<div id="wptech-login-message"></div>';
     $form .= '<form id="' . esc_attr($atts['form_id']) . '" class="wptech-login-form">';
-    $form .= '<p>';
-    $form .= '<label for="user_login">' . esc_html($atts['username_label']) . '</label>';
+    $form .= '<p class="wptech-login-wrap">';
+    if (!empty($atts['username_label'])) {
+        $form .= '<label for="user_login">' . esc_html($atts['username_label']) . '</label>';
+    }    
     $form .= '<input type="text" name="log" id="user_login" class="input" value="" size="20" placeholder="' . esc_attr($atts['username_placeholder']) . '" />';
     $form .= '</p>';
-    $form .= '<p>';
-    $form .= '<label for="user_pass">' . esc_html($atts['password_label']) . '</label>';
+    $form .= '<p class="wptech-login-wrap">';
+    if (!empty($atts['password_label'])) {
+        $form .= '<label for="user_pass">' . esc_html($atts['password_label']) . '</label>';
+    }
     $form .= '<input type="password" name="pwd" id="user_pass" class="input" value="" size="20" placeholder="' . esc_attr($atts['password_placeholder']) . '" />';
     $form .= '</p>';
     if ($atts['remember_me'] === 'yes') {
         $form .= '<p class="login-remember">';
-        $form .= '<label><input name="rememberme" type="checkbox" id="rememberme" value="forever" /> ' . esc_html($atts['label_remember']) . '</label>';
+        $form .= '<label class="wptech-login-wrap" ><input name="rememberme" type="checkbox" id="rememberme" value="forever" /> ' . esc_html($atts['label_remember']) . '</label>';
         $form .= '</p>';
     }
     $form .= '<p class="login-submit">';
-    $form .= '<input type="submit" name="wp-submit" id="wp-submit" class="button button-primary" value="' . esc_attr($atts['button_text']) . '" />';
+    $form .= '<input type="submit" name="wp-submit" id="wp-submit" class="button button-primary" value="' . esc_attr($atts['button_text']) . '" style="background-color:' . esc_attr($atts['button_bg_color']) . '; color:' . esc_attr($atts['button_text_color']) . ';" />';
     $form .= '</p>';
     $form .= '</form>';
 
@@ -245,7 +285,6 @@ function wptech_elementor_login_form_shortcode_function($atts)
 }
 add_shortcode('wptech_custom_login_form', 'wptech_elementor_login_form_shortcode_function');
 
-// AJAX login handler
 function wptech_ajax_login()
 {
     check_ajax_referer('wptech_login_nonce', 'security');
@@ -256,17 +295,27 @@ function wptech_ajax_login()
     $info['remember'] = isset($_POST['remember']) ? sanitize_text_field($_POST['remember']) : '';
 
     $user_signon = wp_signon($info, false);
-   if (is_wp_error($user_signon)) {
+
+    if (is_wp_error($user_signon)) {
+        $error_codes = $user_signon->get_error_codes();
+
+        if (in_array('invalid_username', $error_codes)) {
+            $message = __('Invalid username. Please try again.', 'login-form-elementor');
+        } elseif (in_array('incorrect_password', $error_codes)) {
+            $message = __('Incorrect password. Please try again.', 'login-form-elementor');
+        } else {
+            $message = __('Login failed. Please check your credentials.', 'login-form-elementor');
+        }
+
         echo wp_json_encode(array(
-            'loggedin' => false, 
-            'message' => __('Wrong username or password.', 'login-form-elementor')
+            'loggedin' => false,
+            'message' => $message,
         ));
     } else {
         echo wp_json_encode(array(
-            'loggedin' => true, 
-            'message' => __('Login successful, redirecting...', 'login-form-elementor')
+            'loggedin' => true,
+            'message' => __('Login successful, redirecting...', 'login-form-elementor'),
         ));
-                
     }
 
     wp_die();
