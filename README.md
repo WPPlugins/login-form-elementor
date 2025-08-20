@@ -2,9 +2,9 @@
 Contributors: khawajaaj01<br>
 Tags: elementor login, elementor, custom login, secure login, login form<br>
 Requires at least: 5.0<br>
-Tested up to: 6.8.1<br>
+Tested up to: 6.8.2<br>
 Requires PHP: 7.0<br>
-Stable tag: 1.2<br>
+Stable tag: 1.2.1<br>
 License: GPLv2 or later<br>
 License URI: http://www.gnu.org/licenses/gpl-2.0.html<br>
 <br>
@@ -37,6 +37,9 @@ To add the custom login form to your site, simply edit a page with Elementor and
 Yes, you can customize the labels, placeholders, and button text for the login form fields using the Elementor widget settings.
 
 == Changelog ==
+
+= 1.2.2 =
+* Tested upto Latest WordPress Version
 
 = 1.2 =
 * Improved login error messages to show specific reasons for incorrect username or password.

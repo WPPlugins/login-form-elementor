@@ -3,7 +3,7 @@
 Plugin Name: Login Form for Elementor
 Plugin URI: https://wptechmaster.com
 Description: This plugin adds a Elemento widget to display a custom login form.
-Version: 1.2
+Version: 1.2.1
 Author: Khawaja Awais - WpTechmaster
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
