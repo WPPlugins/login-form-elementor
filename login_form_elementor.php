@@ -3,7 +3,7 @@
 Plugin Name: Login Form for Elementor
 Plugin URI: https://wptechmaster.com
 Description: This plugin adds a Elemento widget to display a custom login form.
-Version: 1.2.1
+Version: 1.2.3
 Author: Khawaja Awais - WpTechmaster
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
@@ -66,7 +66,7 @@ if (defined('ELEMENTOR_VERSION')) {
                 $this->start_controls_section(
                     'section_content',
                     [
-                        'label' => __('Content', 'login-form-elementor'),
+                        'label' => __('Content', 'login-form-elementor'),                        'tab' => \Elementor\Controls_Manager::TAB_STYLE,                        'tab' => \Elementor\Controls_Manager::TAB_CONTENT,
                     ]
                 );
 
@@ -115,7 +115,7 @@ if (defined('ELEMENTOR_VERSION')) {
                         'placeholder' => __('Enter your password', 'login-form-elementor'),
                     ]
                 );
-                
+
                 $this->add_control(
                     'hide_labels',
                     [
@@ -127,7 +127,7 @@ if (defined('ELEMENTOR_VERSION')) {
                         'description' => __('Toggle to hide the labels for username and password fields.', 'login-form-elementor'),
                     ]
                 );
-                
+
                 $this->add_control(
                     'button_text',
                     [
@@ -147,7 +147,7 @@ if (defined('ELEMENTOR_VERSION')) {
                         'default' => 'yes',
                     ]
                 );
-                    // Add color picker for button background color
+                // Add color picker for button background color
                 $this->add_control(
                     'button_bg_color',
                     [
@@ -166,6 +166,73 @@ if (defined('ELEMENTOR_VERSION')) {
                         'default' => '#ffffff', // Default text color
                     ]
                 );
+
+                $this->add_control(
+                    'form_font_family',
+                    [
+                        'label' => __('Form Font Family', 'login-form-elementor'),
+                        'type' => \Elementor\Controls_Manager::FONT,
+                        'default' => 'Arial',
+                    ]
+                );
+
+                $this->add_control(
+                    'forgot_password_color',
+                    [
+                        'label' => __('Forgot Password Color', 'login-form-elementor'),
+                        'type' => \Elementor\Controls_Manager::COLOR,
+                        'default' => '#0073aa',
+                    ]
+                );
+
+                $this->add_control(
+                    'button_border_radius',
+                    [
+                        'label' => __('Button Border Radius', 'login-form-elementor'),
+                        'type' => \Elementor\Controls_Manager::SLIDER,
+                        'size_units' => ['px'],
+                        'range' => [
+                            'px' => ['min' => 0, 'max' => 50, 'step' => 1],
+                        ],
+                        'default' => ['size' => 5],
+                    ]
+                );
+
+                $this->add_control(
+                    'input_border_radius',
+                    [
+                        'label' => __('Input Border Radius', 'login-form-elementor'),
+                        'type' => \Elementor\Controls_Manager::SLIDER,
+                        'size_units' => ['px'],
+                        'range' => [
+                            'px' => ['min' => 0, 'max' => 50, 'step' => 1],
+                        ],
+                        'default' => ['size' => 5],
+                    ]
+                );
+
+                $this->add_control(
+                    'input_border_color',
+                    [
+                        'label' => __('Input Border Color', 'login-form-elementor'),
+                        'type' => \Elementor\Controls_Manager::COLOR,
+                        'default' => '#d1d5db',
+                    ]
+                );
+
+                $this->add_control(
+                    'input_border_width',
+                    [
+                        'label' => __('Input Border Width', 'login-form-elementor'),
+                        'type' => \Elementor\Controls_Manager::SLIDER,
+                        'size_units' => ['px'],
+                        'range' => [
+                            'px' => ['min' => 0, 'max' => 20, 'step' => 1],
+                        ],
+                        'default' => ['size' => 1],
+                    ]
+                );
+
                 $this->end_controls_section();
             }
             // Render the widget output
@@ -174,6 +241,46 @@ if (defined('ELEMENTOR_VERSION')) {
                 $settings = $this->get_settings_for_display();
                 $button_bg_color = !empty($settings['button_bg_color']) ? $settings['button_bg_color'] : '#0073aa';
                 $button_text_color = !empty($settings['button_text_color']) ? $settings['button_text_color'] : '#ffffff';
+                $forgot_password_color = !empty($settings['forgot_password_color']) ? $settings['forgot_password_color'] : '#0073aa';
+                $button_border_radius = !empty($settings['button_border_radius']['size']) ? (int) $settings['button_border_radius']['size'] : 5;
+                $input_border_radius = !empty($settings['input_border_radius']['size']) ? (int) $settings['input_border_radius']['size'] : 5;
+                $input_border_color = !empty($settings['input_border_color']) ? $settings['input_border_color'] : '#d1d5db';
+                $input_border_width = !empty($settings['input_border_width']['size']) ? (int) $settings['input_border_width']['size'] : 1;
+                $form_font_family = !empty($settings['form_font_family']) ? $settings['form_font_family'] : 'Arial';
+
+                $input_typography = !empty($settings['input_typography']) ? $settings['input_typography'] : [];
+                if (!empty($input_typography['font_family'])) {
+                    $input_font_family = $input_typography['font_family'];
+                    $input_font_size = !empty($input_typography['font_size']['size']) ? (int) $input_typography['font_size']['size'] : 16;
+                    $input_font_weight = !empty($input_typography['font_weight']) ? $input_typography['font_weight'] : 400;
+                } else {
+                    $input_font_family = !empty($settings['input_font_family']) ? $settings['input_font_family'] : $form_font_family;
+                    $input_font_size = !empty($settings['input_font_size']['size']) ? (int) $settings['input_font_size']['size'] : 16;
+                    $input_font_weight = !empty($settings['input_font_weight']) ? $settings['input_font_weight'] : 400;
+                }
+
+                $remember_typography = !empty($settings['remember_typography']) ? $settings['remember_typography'] : [];
+                if (!empty($remember_typography['font_family'])) {
+                    $remember_font_family = $remember_typography['font_family'];
+                    $remember_font_size = !empty($remember_typography['font_size']['size']) ? (int) $remember_typography['font_size']['size'] : 14;
+                    $remember_font_weight = !empty($remember_typography['font_weight']) ? $remember_typography['font_weight'] : 400;
+                } else {
+                    $remember_font_family = !empty($settings['remember_font_family']) ? $settings['remember_font_family'] : $form_font_family;
+                    $remember_font_size = !empty($settings['remember_font_size']['size']) ? (int) $settings['remember_font_size']['size'] : 14;
+                    $remember_font_weight = !empty($settings['remember_font_weight']) ? $settings['remember_font_weight'] : 400;
+                }
+
+                $forgot_typography = !empty($settings['forgot_typography']) ? $settings['forgot_typography'] : [];
+                if (!empty($forgot_typography['font_family'])) {
+                    $forgot_font_family = $forgot_typography['font_family'];
+                    $forgot_font_size = !empty($forgot_typography['font_size']['size']) ? (int) $forgot_typography['font_size']['size'] : 14;
+                    $forgot_font_weight = !empty($forgot_typography['font_weight']) ? $forgot_typography['font_weight'] : 400;
+                } else {
+                    $forgot_font_family = !empty($settings['forgot_font_family']) ? $settings['forgot_font_family'] : $form_font_family;
+                    $forgot_font_size = !empty($settings['forgot_font_size']['size']) ? (int) $settings['forgot_font_size']['size'] : 14;
+                    $forgot_font_weight = !empty($settings['forgot_font_weight']) ? $settings['forgot_font_weight'] : 400;
+                }
+
                 $shortcode_atts = array(
                     'remember_me' => $settings['remember_me'],
                     'username_label' => !empty($settings['username_label']) && $settings['hide_labels'] !== 'yes' ? $settings['username_label'] : '',
@@ -184,8 +291,23 @@ if (defined('ELEMENTOR_VERSION')) {
                     'title' => !empty($settings['title']) ? $settings['title'] : '',
                     'button_bg_color' => $button_bg_color,
                     'button_text_color' => $button_text_color,
+                    'forgot_password_color' => $forgot_password_color,
+                    'button_border_radius' => $button_border_radius,
+                    'input_border_radius' => $input_border_radius,
+                    'input_border_color' => $input_border_color,
+                    'input_border_width' => $input_border_width,
+                    'form_font_family' => $form_font_family,
+                    'input_font_family' => $input_font_family,
+                    'input_font_size' => $input_font_size,
+                    'input_font_weight' => $input_font_weight,
+                    'remember_font_family' => $remember_font_family,
+                    'remember_font_size' => $remember_font_size,
+                    'remember_font_weight' => $remember_font_weight,
+                    'forgot_font_family' => $forgot_font_family,
+                    'forgot_font_size' => $forgot_font_size,
+                    'forgot_font_weight' => $forgot_font_weight,
                 );
-              
+
                 $shortcode_attributes = '';
                 foreach ($shortcode_atts as $key => $value) {
                     $shortcode_attributes .= ' ' . $key . '="' . esc_attr($value) . '"';
@@ -208,12 +330,12 @@ if (defined('ELEMENTOR_VERSION')) {
     add_action('admin_notices', 'wptech_elementor_login_form_widget_elementor_notice');
     function wptech_elementor_login_form_widget_elementor_notice()
     {
-        ?>
+?>
         <div class="error">
             <p><?php esc_html_e('The Elementor Login Form widget requires Elementor plugin to be active.', 'login-form-elementor'); ?>
             </p>
         </div>
-        <?php
+<?php
     }
 }
 
@@ -233,6 +355,21 @@ function wptech_elementor_login_form_shortcode_function($atts)
             'title' => '',
             'button_bg_color' => '#0073aa', // Default background color
             'button_text_color' => '#ffffff', // Default text color
+            'forgot_password_color' => '#0073aa',
+            'button_border_radius' => 5,
+            'input_border_radius' => 5,
+            'input_border_color' => '#d1d5db',
+            'input_border_width' => 1,
+            'form_font_family' => 'Arial',
+            'input_font_family' => 'Arial',
+            'input_font_size' => 16,
+            'input_font_weight' => 400,
+            'remember_font_family' => 'Arial',
+            'remember_font_size' => 14,
+            'remember_font_weight' => 400,
+            'forgot_font_family' => 'Arial',
+            'forgot_font_size' => 14,
+            'forgot_font_weight' => 400,
         ),
         $atts
     );
@@ -250,6 +387,7 @@ function wptech_elementor_login_form_shortcode_function($atts)
             'ajax_url' => admin_url('admin-ajax.php'),
             'redirect_url' => $atts['redirect'],
             'nonce' => wp_create_nonce('wptech_login_nonce'),
+            'lost_password_nonce' => wp_create_nonce('wptech_lostpassword_nonce'),
         )
     );
 
@@ -258,26 +396,42 @@ function wptech_elementor_login_form_shortcode_function($atts)
         $form .= '<h2>' . esc_html($atts['title']) . '</h2>';
     }
     $form .= '<div id="wptech-login-message"></div>';
-    $form .= '<form id="' . esc_attr($atts['form_id']) . '" class="wptech-login-form">';
+    $form .= '<form id="' . esc_attr($atts['form_id']) . '" class="wptech-login-form" style="font-family:' . esc_attr($atts['form_font_family']) . ';">';
     $form .= '<p class="wptech-login-wrap">';
     if (!empty($atts['username_label'])) {
         $form .= '<label for="user_login">' . esc_html($atts['username_label']) . '</label>';
-    }    
-    $form .= '<input type="text" name="log" id="user_login" class="input" value="" size="20" placeholder="' . esc_attr($atts['username_placeholder']) . '" />';
+    }
+    $form .= '<input type="text" name="log" id="user_login" class="input" value="" size="20" placeholder="' . esc_attr($atts['username_placeholder']) . '" style="border:' . esc_attr($atts['input_border_width']) . 'px solid ' . esc_attr($atts['input_border_color']) . '; border-radius:' . esc_attr($atts['input_border_radius']) . 'px; font-family:' . esc_attr($atts['input_font_family']) . '; font-size:' . esc_attr($atts['input_font_size']) . 'px; font-weight:' . esc_attr($atts['input_font_weight']) . ';" />';
     $form .= '</p>';
     $form .= '<p class="wptech-login-wrap">';
     if (!empty($atts['password_label'])) {
         $form .= '<label for="user_pass">' . esc_html($atts['password_label']) . '</label>';
     }
-    $form .= '<input type="password" name="pwd" id="user_pass" class="input" value="" size="20" placeholder="' . esc_attr($atts['password_placeholder']) . '" />';
+    $form .= '<input type="password" name="pwd" id="user_pass" class="input" value="" size="20" placeholder="' . esc_attr($atts['password_placeholder']) . '" style="border:' . esc_attr($atts['input_border_width']) . 'px solid ' . esc_attr($atts['input_border_color']) . '; border-radius:' . esc_attr($atts['input_border_radius']) . 'px; font-family:' . esc_attr($atts['input_font_family']) . '; font-size:' . esc_attr($atts['input_font_size']) . 'px; font-weight:' . esc_attr($atts['input_font_weight']) . ';" />';
     $form .= '</p>';
     if ($atts['remember_me'] === 'yes') {
         $form .= '<p class="login-remember">';
-        $form .= '<label class="wptech-login-wrap" ><input name="rememberme" type="checkbox" id="rememberme" value="forever" /> ' . esc_html($atts['label_remember']) . '</label>';
+        $form .= '<label class="wptech-login-wrap" style="font-family:' . esc_attr($atts['remember_font_family']) . '; font-size:' . esc_attr($atts['remember_font_size']) . 'px; font-weight:' . esc_attr($atts['remember_font_weight']) . ';"><input name="rememberme" type="checkbox" id="rememberme" value="forever" /> ' . esc_html($atts['label_remember']) . '</label>';
         $form .= '</p>';
     }
     $form .= '<p class="login-submit">';
-    $form .= '<input type="submit" name="wp-submit" id="wp-submit" class="button button-primary" value="' . esc_attr($atts['button_text']) . '" style="background-color:' . esc_attr($atts['button_bg_color']) . '; color:' . esc_attr($atts['button_text_color']) . ';" />';
+    $form .= '<input type="submit" name="wp-submit" id="wp-submit" class="button button-primary" value="' . esc_attr($atts['button_text']) . '" style="background-color:' . esc_attr($atts['button_bg_color']) . '; color:' . esc_attr($atts['button_text_color']) . '; border-radius:' . esc_attr($atts['button_border_radius']) . 'px;" />';
+    $form .= '</p>';
+    $form .= '<p class="wptech-login-links">';
+    $form .= '<a href="#" class="wptech-forgot-password-link" style="color:' . esc_attr($atts['forgot_password_color']) . '; font-family:' . esc_attr($atts['forgot_font_family']) . '; font-size:' . esc_attr($atts['forgot_font_size']) . 'px; font-weight:' . esc_attr($atts['forgot_font_weight']) . ';">' . esc_html__('Forgot password?', 'login-form-elementor') . '</a>';
+    $form .= '</p>';
+    $form .= '</form>';
+
+    $form .= '<form id="wptech-lostpassword-form" class="wptech-lostpassword-form" style="display:none; font-family:' . esc_attr($atts['form_font_family']) . ';">';
+    $form .= '<p class="wptech-login-wrap">';
+    $form .= '<label for="wptech_user_login_lost">' . esc_html__('Username or Email', 'login-form-elementor') . '</label>';
+    $form .= '<input type="text" name="user_login" id="wptech_user_login_lost" class="input" value="" size="20" placeholder="' . esc_attr(__('Enter your username or email', 'login-form-elementor')) . '" style="border:' . esc_attr($atts['input_border_width']) . 'px solid ' . esc_attr($atts['input_border_color']) . '; border-radius:' . esc_attr($atts['input_border_radius']) . 'px; font-family:' . esc_attr($atts['input_font_family']) . '; font-size:' . esc_attr($atts['input_font_size']) . 'px; font-weight:' . esc_attr($atts['input_font_weight']) . ';" />';
+    $form .= '</p>';
+    $form .= '<p class="login-submit">';
+    $form .= '<input type="submit" name="wp-submit-lost" id="wp-submit-lost" class="button button-primary" value="' . esc_attr(__('Reset Password', 'login-form-elementor')) . '" style="background-color:' . esc_attr($atts['button_bg_color']) . '; color:' . esc_attr($atts['button_text_color']) . '; border-radius:' . esc_attr($atts['button_border_radius']) . 'px;" />';
+    $form .= '</p>';
+    $form .= '<p class="wptech-login-links">';
+    $form .= '<a href="#" class="wptech-login-form-link" style="color:' . esc_attr($atts['forgot_password_color']) . '; font-family:' . esc_attr($atts['forgot_font_family']) . '; font-size:' . esc_attr($atts['forgot_font_size']) . 'px; font-weight:' . esc_attr($atts['forgot_font_weight']) . ';">' . esc_html__('Back to login', 'login-form-elementor') . '</a>';
     $form .= '</p>';
     $form .= '</form>';
 
@@ -321,3 +475,43 @@ function wptech_ajax_login()
     wp_die();
 }
 add_action('wp_ajax_nopriv_wptech_ajax_login', 'wptech_ajax_login');
+add_action('wp_ajax_wptech_ajax_login', 'wptech_ajax_login');
+
+function wptech_ajax_lostpassword()
+{
+    check_ajax_referer('wptech_lostpassword_nonce', 'security');
+
+    $user_login = isset($_POST['user_login']) ? sanitize_text_field(wp_unslash($_POST['user_login'])) : '';
+
+    if (empty($user_login)) {
+        wp_send_json_error(array(
+            'message' => __('Please enter a username or email address.', 'login-form-elementor'),
+        ));
+    }
+
+    $user_data = get_user_by('login', $user_login);
+
+    if (!$user_data && is_email($user_login)) {
+        $user_data = get_user_by('email', $user_login);
+    }
+
+    if (!$user_data) {
+        wp_send_json_error(array(
+            'message' => __('No account was found with that username or email address.', 'login-form-elementor'),
+        ));
+    }
+
+    $result = retrieve_password($user_data->user_login);
+
+    if (is_wp_error($result)) {
+        wp_send_json_error(array(
+            'message' => $result->get_error_message(),
+        ));
+    }
+
+    wp_send_json_success(array(
+        'message' => __('Password reset email has been sent. Please check your inbox.', 'login-form-elementor'),
+    ));
+}
+add_action('wp_ajax_nopriv_wptech_ajax_lostpassword', 'wptech_ajax_lostpassword');
+add_action('wp_ajax_wptech_ajax_lostpassword', 'wptech_ajax_lostpassword');

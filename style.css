@@ -1,44 +1,71 @@
 /* Add custom CSS styles for the Login Form Elementor widget */
+.wptech-login-form,
+.wptech-lostpassword-form {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    width: 100%;
+    max-width: 520px;
+}
+
 .wp-cl-login p.remember-me {
     display: inline-flex;
     gap: 5px;
 }
-.wptech-login-form .wptech-login-wrap input {
+.wptech-login-form .wptech-login-wrap input,
+.wptech-lostpassword-form .wptech-login-wrap input {
     height: 35px;
-    min-width: 200px;
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
 }
 .wptech-login-wrap {
-    display: flex;
-    gap: 6px;
-    align-items: center;
-    margin: 10px 0px;
+    display: block;
+    margin: 0;
 }
 .wptech-login-wrap label {
-    min-width: 150px;
+    min-width: 0;
 }
-.wptech-login-form input::placeholder {
+.wptech-login-form input::placeholder,
+.wptech-lostpassword-form input::placeholder {
     text-align: left;
     padding: 5px;
 }
 #wptech-login-message {
-    margin-bottom: 15px;
+    margin-bottom: 0;
     padding: 10px;
     border-radius: 5px;
     font-weight: bold;
     text-align: center;
 }
 
-#wptech-login-message .wptech-login-error {
+#wptech-login-message .wptech-login-success {
     color: #fff;
     background-color: #28a745;
+    padding: 10px;
+    border-radius: 5px;
 }
 
 #wptech-login-message .wptech-login-error {
     color: #fff;
     background-color: #dc3545;
+    padding: 10px;
+    border-radius: 5px;
 }
+
+.wptech-login-links {
+    margin-top: 0;
+    text-align: left;
+}
+
+.wptech-login-links a {
+    text-decoration: none;
+    color: #0073aa;
+}
+
 /* Login button styling */
-.wptech-login-form #wp-submit {
+.wptech-login-form #wp-submit,
+.wptech-lostpassword-form #wp-submit-lost {
     border: none;
     padding: 10px 20px;
     font-size: 16px;
@@ -46,22 +73,47 @@
     text-transform: uppercase;
     border-radius: 5px;
     cursor: pointer;
-    max-width: 100%; /* Full width */
+    max-width: 100%;
     transition: background-color 0.3s ease, transform 0.3s ease;
 }
 
 /* Button hover effect */
-.wptech-login-form #wp-submit:hover {
-    background-color: var(--e-global-color-secondary, #005a8c); /* Elementor's secondary color */
-    transform: translateY(-2px); /* Slight hover lift */
+.wptech-login-form #wp-submit:hover,
+.wptech-lostpassword-form #wp-submit-lost:hover {
+    background-color: var(--e-global-color-secondary, #005a8c);
+    transform: translateY(-2px);
 }
 
 /* Optional focus styles for accessibility */
-.wptech-login-form #wp-submit:focus {
-    outline: 2px solid var(--e-global-color-accent, #ff007f); /* Elementor's accent color */
+.wptech-login-form #wp-submit:focus,
+.wptech-lostpassword-form #wp-submit-lost:focus {
+    outline: 2px solid var(--e-global-color-accent, #ff007f);
     outline-offset: 2px;
 }
 
-.wptech-login-form .login-remember,.wptech-login-form .login-submit{
-    margin: 10px 0px;
+.wptech-login-form .login-remember,
+.wptech-login-form .login-submit,
+.wptech-lostpassword-form .login-submit {
+    margin: 0;
+}
+
+.wptech-login-form .login-remember {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    margin-top: 6px;
+    margin-bottom: 0;
+}
+
+.wptech-login-form .login-remember label,
+.wptech-lostpassword-form .login-submit {
+    display: inline-flex;
+    align-items: center;
+}
+
+.wptech-login-form .login-remember input {
+    width: 18px;
+    height: 18px;
+    margin: 0;
+    margin-right: 4px;
 }
