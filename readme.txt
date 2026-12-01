@@ -2,9 +2,9 @@
 Contributors: khawajaaj01
 Tags: elementor login, elementor, custom login, secure login, login form
 Requires at least: 5.0
-Tested up to: 6.9.4
+Tested up to: 7.1.5
 Requires PHP: 7.0
-Stable tag: 1.2.3
+Stable tag: 1.2.4
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -90,6 +90,9 @@ They'll see a clear, specific error message telling them whether the issue was t
 
 == Changelog ==
 
+= 1.2.4 =
+* Tested up to WordPress 7.1.
+
 = 1.2.3 =
 * Added compatibility-safe Elementor typography controls for older Elementor versions.
 * Improved styling controls for input border, field typography, and forgot-password text.
@@ -108,6 +111,9 @@ They'll see a clear, specific error message telling them whether the issue was t
 * Initial release.
 
 == Upgrade Notice ==
+
+= 1.2.4 =
+Confirms compatibility with WordPress 7.1. Recommended for all users.
 
 = 1.2.3 =
 Improved typography and styling controls, plus compatibility fixes for older Elementor versions. Recommended for all users.

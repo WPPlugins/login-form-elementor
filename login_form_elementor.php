@@ -3,7 +3,7 @@
 Plugin Name: Login Form for Elementor
 Plugin URI: https://wptechmaster.com
 Description: This plugin adds a Elemento widget to display a custom login form.
-Version: 1.2.3
+Version: 1.2.4
 Author: Khawaja Awais - WpTechmaster
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
@@ -66,7 +66,8 @@ if (defined('ELEMENTOR_VERSION')) {
                 $this->start_controls_section(
                     'section_content',
                     [
-                        'label' => __('Content', 'login-form-elementor'),                        'tab' => \Elementor\Controls_Manager::TAB_STYLE,                        'tab' => \Elementor\Controls_Manager::TAB_CONTENT,
+                        'label' => __('Content', 'login-form-elementor'),
+                        'tab' => \Elementor\Controls_Manager::TAB_CONTENT,
                     ]
                 );
 
@@ -115,7 +116,7 @@ if (defined('ELEMENTOR_VERSION')) {
                         'placeholder' => __('Enter your password', 'login-form-elementor'),
                     ]
                 );
-
+                
                 $this->add_control(
                     'hide_labels',
                     [
@@ -127,7 +128,7 @@ if (defined('ELEMENTOR_VERSION')) {
                         'description' => __('Toggle to hide the labels for username and password fields.', 'login-form-elementor'),
                     ]
                 );
-
+                
                 $this->add_control(
                     'button_text',
                     [
@@ -147,32 +148,32 @@ if (defined('ELEMENTOR_VERSION')) {
                         'default' => 'yes',
                     ]
                 );
-                // Add color picker for button background color
+
+                $this->end_controls_section();
+
+                $this->start_controls_section(
+                    'section_style',
+                    [
+                        'label' => __('Style', 'login-form-elementor'),
+                        'tab' => \Elementor\Controls_Manager::TAB_STYLE,
+                    ]
+                );
+
                 $this->add_control(
                     'button_bg_color',
                     [
                         'label' => __('Button Background Color', 'login-form-elementor'),
                         'type' => \Elementor\Controls_Manager::COLOR,
-                        'default' => '#0073aa', // Default color
+                        'default' => '#0073aa',
                     ]
                 );
 
-                // Add color picker for button text color
                 $this->add_control(
                     'button_text_color',
                     [
                         'label' => __('Button Text Color', 'login-form-elementor'),
                         'type' => \Elementor\Controls_Manager::COLOR,
-                        'default' => '#ffffff', // Default text color
-                    ]
-                );
-
-                $this->add_control(
-                    'form_font_family',
-                    [
-                        'label' => __('Form Font Family', 'login-form-elementor'),
-                        'type' => \Elementor\Controls_Manager::FONT,
-                        'default' => 'Arial',
+                        'default' => '#ffffff',
                     ]
                 );
 
@@ -232,6 +233,210 @@ if (defined('ELEMENTOR_VERSION')) {
                         'default' => ['size' => 1],
                     ]
                 );
+
+                $this->add_control(
+                    'form_font_family',
+                    [
+                        'label' => __('General Form Font Family', 'login-form-elementor'),
+                        'type' => \Elementor\Controls_Manager::FONT,
+                        'default' => 'Arial',
+                    ]
+                );
+
+                $this->end_controls_section();
+
+                $this->start_controls_section(
+                    'section_input_typography',
+                    [
+                        'label' => __('Input Fields Typography', 'login-form-elementor'),
+                        'tab' => \Elementor\Controls_Manager::TAB_STYLE,
+                    ]
+                );
+
+                if (defined('\\Elementor\\Controls_Manager::TYPOGRAPHY')) {
+                    $this->add_control(
+                        'input_typography',
+                        [
+                            'label' => __('Input Typography', 'login-form-elementor'),
+                            'type' => \Elementor\Controls_Manager::TYPOGRAPHY,
+                            'default' => [
+                                'font_family' => 'Arial',
+                                'font_size' => ['size' => 16, 'unit' => 'px'],
+                                'font_weight' => 400,
+                            ],
+                        ]
+                    );
+                } else {
+                    $this->add_control(
+                        'input_font_family',
+                        [
+                            'label' => __('Input Font Family', 'login-form-elementor'),
+                            'type' => \Elementor\Controls_Manager::FONT,
+                            'default' => 'Arial',
+                        ]
+                    );
+
+                    $this->add_control(
+                        'input_font_size',
+                        [
+                            'label' => __('Input Font Size', 'login-form-elementor'),
+                            'type' => \Elementor\Controls_Manager::SLIDER,
+                            'size_units' => ['px'],
+                            'range' => ['px' => ['min' => 8, 'max' => 60, 'step' => 1]],
+                            'default' => ['size' => 16],
+                        ]
+                    );
+
+                    $this->add_control(
+                        'input_font_weight',
+                        [
+                            'label' => __('Input Font Weight', 'login-form-elementor'),
+                            'type' => \Elementor\Controls_Manager::SELECT,
+                            'options' => [
+                                '100' => '100',
+                                '200' => '200',
+                                '300' => '300',
+                                '400' => '400',
+                                '500' => '500',
+                                '600' => '600',
+                                '700' => '700',
+                                '800' => '800',
+                                '900' => '900',
+                            ],
+                            'default' => '400',
+                        ]
+                    );
+                }
+
+                $this->end_controls_section();
+
+                $this->start_controls_section(
+                    'section_remember_typography',
+                    [
+                        'label' => __('Remember Me Typography', 'login-form-elementor'),
+                        'tab' => \Elementor\Controls_Manager::TAB_STYLE,
+                    ]
+                );
+
+                if (defined('\\Elementor\\Controls_Manager::TYPOGRAPHY')) {
+                    $this->add_control(
+                        'remember_typography',
+                        [
+                            'label' => __('Remember Me Typography', 'login-form-elementor'),
+                            'type' => \Elementor\Controls_Manager::TYPOGRAPHY,
+                            'default' => [
+                                'font_family' => 'Arial',
+                                'font_size' => ['size' => 14, 'unit' => 'px'],
+                                'font_weight' => 400,
+                            ],
+                        ]
+                    );
+                } else {
+                    $this->add_control(
+                        'remember_font_family',
+                        [
+                            'label' => __('Remember Font Family', 'login-form-elementor'),
+                            'type' => \Elementor\Controls_Manager::FONT,
+                            'default' => 'Arial',
+                        ]
+                    );
+
+                    $this->add_control(
+                        'remember_font_size',
+                        [
+                            'label' => __('Remember Font Size', 'login-form-elementor'),
+                            'type' => \Elementor\Controls_Manager::SLIDER,
+                            'size_units' => ['px'],
+                            'range' => ['px' => ['min' => 8, 'max' => 60, 'step' => 1]],
+                            'default' => ['size' => 14],
+                        ]
+                    );
+
+                    $this->add_control(
+                        'remember_font_weight',
+                        [
+                            'label' => __('Remember Font Weight', 'login-form-elementor'),
+                            'type' => \Elementor\Controls_Manager::SELECT,
+                            'options' => [
+                                '100' => '100',
+                                '200' => '200',
+                                '300' => '300',
+                                '400' => '400',
+                                '500' => '500',
+                                '600' => '600',
+                                '700' => '700',
+                                '800' => '800',
+                                '900' => '900',
+                            ],
+                            'default' => '400',
+                        ]
+                    );
+                }
+
+                $this->end_controls_section();
+
+                $this->start_controls_section(
+                    'section_forgot_typography',
+                    [
+                        'label' => __('Forgot Password Typography', 'login-form-elementor'),
+                        'tab' => \Elementor\Controls_Manager::TAB_STYLE,
+                    ]
+                );
+
+                if (defined('\\Elementor\\Controls_Manager::TYPOGRAPHY')) {
+                    $this->add_control(
+                        'forgot_typography',
+                        [
+                            'label' => __('Forgot Password Typography', 'login-form-elementor'),
+                            'type' => \Elementor\Controls_Manager::TYPOGRAPHY,
+                            'default' => [
+                                'font_family' => 'Arial',
+                                'font_size' => ['size' => 14, 'unit' => 'px'],
+                                'font_weight' => 400,
+                            ],
+                        ]
+                    );
+                } else {
+                    $this->add_control(
+                        'forgot_font_family',
+                        [
+                            'label' => __('Forgot Font Family', 'login-form-elementor'),
+                            'type' => \Elementor\Controls_Manager::FONT,
+                            'default' => 'Arial',
+                        ]
+                    );
+
+                    $this->add_control(
+                        'forgot_font_size',
+                        [
+                            'label' => __('Forgot Font Size', 'login-form-elementor'),
+                            'type' => \Elementor\Controls_Manager::SLIDER,
+                            'size_units' => ['px'],
+                            'range' => ['px' => ['min' => 8, 'max' => 60, 'step' => 1]],
+                            'default' => ['size' => 14],
+                        ]
+                    );
+
+                    $this->add_control(
+                        'forgot_font_weight',
+                        [
+                            'label' => __('Forgot Font Weight', 'login-form-elementor'),
+                            'type' => \Elementor\Controls_Manager::SELECT,
+                            'options' => [
+                                '100' => '100',
+                                '200' => '200',
+                                '300' => '300',
+                                '400' => '400',
+                                '500' => '500',
+                                '600' => '600',
+                                '700' => '700',
+                                '800' => '800',
+                                '900' => '900',
+                            ],
+                            'default' => '400',
+                        ]
+                    );
+                }
 
                 $this->end_controls_section();
             }
@@ -307,7 +512,7 @@ if (defined('ELEMENTOR_VERSION')) {
                     'forgot_font_size' => $forgot_font_size,
                     'forgot_font_weight' => $forgot_font_weight,
                 );
-
+              
                 $shortcode_attributes = '';
                 foreach ($shortcode_atts as $key => $value) {
                     $shortcode_attributes .= ' ' . $key . '="' . esc_attr($value) . '"';
@@ -330,12 +535,12 @@ if (defined('ELEMENTOR_VERSION')) {
     add_action('admin_notices', 'wptech_elementor_login_form_widget_elementor_notice');
     function wptech_elementor_login_form_widget_elementor_notice()
     {
-?>
+        ?>
         <div class="error">
             <p><?php esc_html_e('The Elementor Login Form widget requires Elementor plugin to be active.', 'login-form-elementor'); ?>
             </p>
         </div>
-<?php
+        <?php
     }
 }
 
